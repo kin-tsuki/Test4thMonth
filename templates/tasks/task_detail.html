@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card" style="width: 18rem;">
+  <div class="card-body">
+    <h4 class="card-title">{{task.title}}</h4>
+    <p class="card-title">{{task.description}}</p>
+    <h6 class="card-subtitle mb-2 text-body-secondary">{{task.created_at}}</h6>
+    {% if task.category %}
+    <h6 class="card-title">{{task.category}}</h6>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
+

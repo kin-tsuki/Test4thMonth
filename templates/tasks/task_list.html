@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="padding-left: 8px;">
+  <form method="get" action="" enctype="multipart/form-data">
+        {{ form.as_p }}
+        <button type="submit">Search</button>
+    </form>
+    </div>
+<div class="row">
+{% for task in tasks %}
+  <div class="col-sm-3 mb-0 mb-sm-3">
+<div class="card" style="width: 18rem;">
+  <div class="card-body">
+    <h4 class="card-title">{{task.title}}</h4>
+    {% if task.category %}
+    <h6 class="card-title">{{task.category}}</h6>
+    {% endif %}
+    <a href="/tasks/{{task.id}}" class="card-link">View the task</a>
+  </div>
+</div>
+</div>
+{% endfor %}
+{% endblock %}
+
